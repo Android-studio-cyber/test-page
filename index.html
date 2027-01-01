@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тестовая страница — GitHub Pages</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #1f2937 100%);
+      color: #e6edf3;
+      padding: 24px;
+    }
+    .card {
+      max-width: 560px;
+      width: 100%;
+      background: rgba(22, 27, 34, 0.9);
+      border: 1px solid #30363d;
+      border-radius: 16px;
+      padding: 48px 40px;
+      text-align: center;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #58a6ff;
+      border: 1px solid #1f6feb;
+      border-radius: 999px;
+      padding: 6px 14px;
+      margin-bottom: 24px;
+    }
+    h1 { font-size: 32px; margin-bottom: 16px; }
+    p { color: #8b949e; line-height: 1.6; margin-bottom: 24px; }
+    .ok { color: #3fb950; font-weight: 600; }
+    a.btn {
+      display: inline-block;
+      background: #238636;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    a.btn:hover { background: #2ea043; }
+    footer { margin-top: 32px; font-size: 13px; color: #6e7681; }
+    #time { color: #58a6ff; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">GitHub Pages</span>
+    <h1>Привет! 👋</h1>
+    <p>Это тестовая страница, опубликованная через <span class="ok">GitHub Pages</span>.
+       Если вы её видите — деплой работает.</p>
+    <p>Текущее время на странице: <span id="time"></span></p>
+    <a class="btn" href="https://github.com/Android-studio-cyber/test-page">Открыть репозиторий</a>
+    <footer>Развёрнуто автоматически с помощью GitHub Actions</footer>
+  </main>
+  <script>
+    const el = document.getElementById('time');
+    const tick = () => el.textContent = new Date().toLocaleString('ru-RU');
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
